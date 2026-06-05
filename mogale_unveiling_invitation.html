@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tombstone Unveiling — Mampe Merriam Mogale</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#f5f0e8;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.stage{
+  width:520px;
+  height:620px;
+  background:#fffef9;
+  position:relative;
+  overflow:hidden;
+  font-family:'Cormorant Garamond',serif;
+  box-shadow:0 20px 60px rgba(0,0,0,0.12);
+}
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
+}
+.slide.active{opacity:1;pointer-events:auto}
+.bg-texture{
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(45deg,rgba(201,162,39,0.03) 0px,rgba(201,162,39,0.03) 1px,transparent 1px,transparent 40px),
+    repeating-linear-gradient(-45deg,rgba(201,162,39,0.03) 0px,rgba(201,162,39,0.03) 1px,transparent 1px,transparent 40px);
+}
+.gold-border-frame{position:absolute;inset:16px;border:1px solid rgba(201,162,39,0.5);pointer-events:none}
+.gold-border-inner{position:absolute;inset:22px;border:0.5px solid rgba(201,162,39,0.25);pointer-events:none}
+.corner-ornament{position:absolute;width:70px;height:70px}
+.corner-ornament svg{width:100%;height:100%}
+.co-tl{top:16px;left:16px}
+.co-tr{top:16px;right:16px;transform:scaleX(-1)}
+.co-bl{bottom:16px;left:16px;transform:scaleY(-1)}
+.co-br{bottom:16px;right:16px;transform:scale(-1)}
+.progress-bar{
+  position:absolute;bottom:0;left:0;
+  height:3px;
+  background:linear-gradient(90deg,#c9a227,#e8d08a,#c9a227);
+  width:0%;
+  transition:width 0.1s linear;
+  z-index:20;
+}
+.slide-dots{
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:20;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(201,162,39,0.3);transition:background 0.4s,transform 0.4s}
+.dot.active{background:#c9a227;transform:scale(1.3)}
+.divider{display:flex;align-items:center;gap:10px;width:60%;margin:12px auto}
+.divider-line{height:0.5px;flex:1;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.divider-diamond{width:5px;height:5px;background:#c9a227;transform:rotate(45deg);flex-shrink:0}
+.slide-content{text-align:center;padding:0 60px;position:relative;z-index:5}
+.label-top{font-family:'Cinzel',serif;font-size:10px;letter-spacing:6px;color:#b5881a;text-transform:uppercase;margin-bottom:14px}
+.big-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:38px;font-weight:300;color:#2c1f00;line-height:1.2;margin:8px 0}
+.italic-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#8a7040;letter-spacing:1px}
+.cinzel-title{font-family:'Cinzel',serif;font-size:16px;font-weight:600;letter-spacing:3px;color:#c9a227;text-transform:uppercase;margin:8px 0}
+.detail-item{margin:10px 0}
+.detail-lbl{font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:#b5881a;text-transform:uppercase;margin-bottom:3px}
+.detail-val{font-family:'Cormorant Garamond',serif;font-size:22px;color:#2c1f00;letter-spacing:1px}
+.verse{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#8a7040;line-height:1.8;margin:10px 0}
+.contact-row{display:flex;justify-content:center;gap:30px;margin-top:8px}
+.contact-num{font-family:'Cormorant Garamond',serif;font-size:18px;color:#5a4010;letter-spacing:1px}
+.photo-circle{
+  width:110px;height:110px;border-radius:50%;
+  border:2px solid #c9a227;
+  background:#fdf8ee;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;
+  margin:14px auto;
+}
+.photo-circle svg{opacity:0.4}
+.photo-lbl{font-family:'Cinzel',serif;font-size:9px;color:#b5881a;letter-spacing:2px;opacity:0.7}
+.gold-band{height:5px;background:linear-gradient(90deg,#fffef9,#c9a227 30%,#e8d08a 50%,#c9a227 70%,#fffef9)}
+canvas.orchid-canvas,canvas.dove-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:3;
+}
+.fade-in{animation:fadeUp 1s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.delay-1{animation-delay:0.2s;opacity:0}
+.delay-2{animation-delay:0.5s;opacity:0}
+.delay-3{animation-delay:0.8s;opacity:0}
+.delay-4{animation-delay:1.1s;opacity:0}
+.delay-5{animation-delay:1.4s;opacity:0}
+.delay-6{animation-delay:1.7s;opacity:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="bg-texture"></div>
+  <div class="gold-band" style="position:absolute;top:0;left:0;right:0;z-index:10"></div>
+
+  <div class="corner-ornament co-tl">
+    <svg viewBox="0 0 70 70" fill="none">
+      <path d="M2 68V10C2 5.58 5.58 2 10 2H68" stroke="#c9a227" stroke-width="1"/>
+      <path d="M8 68V16C8 11.58 11.58 8 16 8H68" stroke="#c9a227" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="10" cy="10" r="3.5" fill="#c9a227" opacity="0.7"/>
+      <circle cx="16" cy="16" r="2" fill="#c9a227" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="corner-ornament co-tr">
+    <svg viewBox="0 0 70 70" fill="none">
+      <path d="M2 68V10C2 5.58 5.58 2 10 2H68" stroke="#c9a227" stroke-width="1"/>
+      <path d="M8 68V16C8 11.58 11.58 8 16 8H68" stroke="#c9a227" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="10" cy="10" r="3.5" fill="#c9a227" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner-ornament co-bl">
+    <svg viewBox="0 0 70 70" fill="none">
+      <path d="M2 68V10C2 5.58 5.58 2 10 2H68" stroke="#c9a227" stroke-width="1"/>
+      <path d="M8 68V16C8 11.58 11.58 8 16 8H68" stroke="#c9a227" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="10" cy="10" r="3.5" fill="#c9a227" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="corner-ornament co-br">
+    <svg viewBox="0 0 70 70" fill="none">
+      <path d="M2 68V10C2 5.58 5.58 2 10 2H68" stroke="#c9a227" stroke-width="1"/>
+      <path d="M8 68V16C8 11.58 11.58 8 16 8H68" stroke="#c9a227" stroke-width="0.5" opacity="0.4"/>
+      <circle cx="10" cy="10" r="3.5" fill="#c9a227" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <div class="gold-border-frame"></div>
+  <div class="gold-border-inner"></div>
+  <canvas class="orchid-canvas" id="orchidCanvas"></canvas>
+  <canvas class="dove-canvas" id="doveCanvas"></canvas>
+
+  <!-- Slide 1: Opening -->
+  <div class="slide active" id="slide-0">
+    <div class="slide-content">
+      <div class="label-top fade-in delay-1">✦ &nbsp; In Loving Memory &nbsp; ✦</div>
+      <div class="divider fade-in delay-2"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="italic-sub fade-in delay-2">The family of</div>
+      <div class="big-name fade-in delay-3">Mampe Merriam<br>Mogale</div>
+      <div class="divider fade-in delay-4"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-diamond" style="margin:0 -2px"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="italic-sub fade-in delay-4">humbly invites you to the</div>
+      <div class="cinzel-title fade-in delay-5">Tombstone Unveiling Ceremony</div>
+    </div>
+  </div>
+
+  <!-- Slide 2: Photo & Memory -->
+  <div class="slide" id="slide-1">
+    <div class="slide-content">
+      <div class="label-top fade-in delay-1">✦ &nbsp; In Remembrance &nbsp; ✦</div>
+      <div class="divider fade-in delay-2"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="photo-circle fade-in delay-2">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="0.9">
+          <rect x="3" y="3" width="18" height="18" rx="9"/>
+          <circle cx="12" cy="10" r="3"/>
+          <path d="M6 20c0-3.31 2.69-6 6-6s6 2.69 6 6"/>
+        </svg>
+        <div class="photo-lbl">Photo</div>
+      </div>
+      <div class="big-name fade-in delay-3" style="font-size:28px">Mampe Merriam Mogale</div>
+      <div class="divider fade-in delay-4"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="verse fade-in delay-5">"Her memory lives on in the hearts<br>of all who loved her."</div>
+    </div>
+  </div>
+
+  <!-- Slide 3: Event Details -->
+  <div class="slide" id="slide-2">
+    <div class="slide-content">
+      <div class="label-top fade-in delay-1">✦ &nbsp; Event Details &nbsp; ✦</div>
+      <div class="divider fade-in delay-1"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="detail-item fade-in delay-2">
+        <div class="detail-lbl">Date</div>
+        <div class="detail-val">29 August 2026</div>
+      </div>
+      <div class="divider fade-in delay-2" style="width:30%;margin:8px auto"><div class="divider-line"></div><div class="divider-diamond" style="width:3px;height:3px"></div><div class="divider-line"></div></div>
+      <div class="detail-item fade-in delay-3">
+        <div class="detail-lbl">Time</div>
+        <div class="detail-val">09h00</div>
+      </div>
+      <div class="divider fade-in delay-3" style="width:30%;margin:8px auto"><div class="divider-line"></div><div class="divider-diamond" style="width:3px;height:3px"></div><div class="divider-line"></div></div>
+      <div class="detail-item fade-in delay-4">
+        <div class="detail-lbl">Venue</div>
+        <div class="detail-val">Maserumule Park</div>
+      </div>
+      <div class="divider fade-in delay-5"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Contact & Closing -->
+  <div class="slide" id="slide-3">
+    <div class="slide-content">
+      <div class="label-top fade-in delay-1">✦ &nbsp; Contact &nbsp; ✦</div>
+      <div class="divider fade-in delay-1"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="italic-sub fade-in delay-2">For enquiries, please contact</div>
+      <div class="contact-row fade-in delay-3">
+        <div class="contact-num">072 101 4800</div>
+        <div class="contact-num" style="color:#c9a227;opacity:0.4">|</div>
+        <div class="contact-num">072 211 6839</div>
+      </div>
+      <div class="divider fade-in delay-4"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-diamond" style="margin:0 -2px"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="verse fade-in delay-4">"Blessed are those who mourn,<br>for they shall be comforted."</div>
+      <div class="divider fade-in delay-5"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <div class="label-top fade-in delay-6" style="margin-top:8px;opacity:0.6">Your presence is a blessing</div>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slide-dots" id="slideDots"></div>
+  <div class="gold-band" style="position:absolute;bottom:0;left:0;right:0;z-index:10"></div>
+</div>
+
+<script>
+const SLIDES=4, SLIDE_DUR=7000;
+let current=0, startTime=Date.now();
+let orchids=[], doves=[];
+
+const dotsEl=document.getElementById('slideDots');
+for(let i=0;i<SLIDES;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  dotsEl.appendChild(d);
+}
+
+function getDots(){return dotsEl.querySelectorAll('.dot')}
+
+function goToSlide(n){
+  document.querySelectorAll('.slide')[current].classList.remove('active');
+  getDots()[current].classList.remove('active');
+  current=n%SLIDES;
+  document.querySelectorAll('.slide')[current].classList.add('active');
+  getDots()[current].classList.add('active');
+  startTime=Date.now();
+  spawnFloaters();
+}
+
+function spawnFloaters(){
+  orchids=[];doves=[];
+  const W=document.getElementById('stage').offsetWidth;
+  const H=document.getElementById('stage').offsetHeight;
+  for(let i=0;i<7;i++) orchids.push(createOrchid(W,H,i));
+  for(let i=0;i<4;i++) doves.push(createDove(W,H,i));
+}
+
+function createOrchid(W,H,i){
+  return{x:Math.random()*W,y:H+30+i*15,vx:(Math.random()-0.5)*0.6,vy:-(1.2+Math.random()*0.8),rot:Math.random()*360,rotV:(Math.random()-0.5)*1.5,scale:0.6+Math.random()*0.7,alpha:0,life:0,maxLife:220+Math.random()*80,delay:i*18};
+}
+
+function createDove(W,H,i){
+  const fromLeft=Math.random()>0.5;
+  return{x:fromLeft?-60:W+60,y:80+Math.random()*(H*0.5),vx:fromLeft?(1.4+Math.random()*0.8):-(1.4+Math.random()*0.8),vy:(Math.random()-0.5)*0.4,wingAngle:0,wingDir:1,alpha:0,life:0,maxLife:320+Math.random()*60,delay:i*30+20,scale:0.8+Math.random()*0.5};
+}
+
+function drawOrchid(ctx,o){
+  ctx.save();
+  ctx.translate(o.x,o.y);ctx.rotate(o.rot*Math.PI/180);ctx.scale(o.scale,o.scale);
+  ctx.globalAlpha=o.alpha*0.85;
+  const w='rgba(255,253,245,0.95)',g='rgba(201,162,39,0.7)';
+  ctx.beginPath();ctx.ellipse(0,-18,7,14,0,0,Math.PI*2);
+  ctx.fillStyle=w;ctx.fill();ctx.strokeStyle=g;ctx.lineWidth=0.7;ctx.stroke();
+  for(let i=0;i<5;i++){
+    ctx.save();ctx.rotate((i*72)*Math.PI/180);
+    ctx.beginPath();ctx.ellipse(0,-22,5,11,0,0,Math.PI*2);
+    ctx.fillStyle=w;ctx.fill();ctx.strokeStyle='rgba(201,162,39,0.5)';ctx.lineWidth=0.5;ctx.stroke();
+    ctx.restore();
+  }
+  ctx.beginPath();ctx.arc(0,0,4,0,Math.PI*2);
+  ctx.fillStyle='rgba(232,208,138,0.9)';ctx.fill();
+  ctx.beginPath();ctx.moveTo(0,4);ctx.lineTo(0,28);
+  ctx.strokeStyle='rgba(139,120,60,0.4)';ctx.lineWidth=1;ctx.stroke();
+  ctx.restore();
+}
+
+function drawDove(ctx,d){
+  ctx.save();
+  ctx.translate(d.x,d.y);
+  if(d.vx<0)ctx.scale(-1,1);
+  ctx.scale(d.scale,d.scale);
+  ctx.globalAlpha=d.alpha*0.9;
+  const wing=Math.sin(d.wingAngle)*18;
+  ctx.strokeStyle='rgba(255,253,245,0.95)';ctx.fillStyle='rgba(255,253,245,0.95)';ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-10,-wing,-25,-wing-5,-30,0);ctx.bezierCurveTo(-25,wing*0.4,-10,wing*0.4,0,0);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(10,-wing*0.7,25,-wing-4,30,0);ctx.bezierCurveTo(25,wing*0.3,10,wing*0.3,0,0);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.ellipse(8,2,10,5,0.2,0,Math.PI*2);ctx.fillStyle='rgba(255,253,245,0.9)';ctx.fill();
+  ctx.beginPath();ctx.arc(15,0,3.5,0,Math.PI*2);ctx.fillStyle='rgba(255,250,240,0.95)';ctx.fill();
+  ctx.beginPath();ctx.moveTo(18,-1);ctx.lineTo(23,0);ctx.lineTo(18,1);ctx.fillStyle='rgba(218,180,80,0.8)';ctx.fill();
+  ctx.restore();
+}
+
+const oC=document.getElementById('orchidCanvas');
+const dC=document.getElementById('doveCanvas');
+const octx=oC.getContext('2d');
+const dctx=dC.getContext('2d');
+
+function resize(){
+  const s=document.getElementById('stage');
+  oC.width=dC.width=s.offsetWidth;
+  oC.height=dC.height=s.offsetHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function tick(){
+  const elapsed=Date.now()-startTime;
+  const progress=Math.min(elapsed/SLIDE_DUR,1);
+  document.getElementById('progressBar').style.width=(progress*100)+'%';
+  if(elapsed>=SLIDE_DUR) goToSlide(current+1);
+  const W=oC.width,H=oC.height;
+  octx.clearRect(0,0,W,H);dctx.clearRect(0,0,W,H);
+  orchids.forEach(o=>{
+    if(o.life<o.delay){o.life++;return;}
+    o.x+=o.vx;o.y+=o.vy;o.rot+=o.rotV;o.life++;
+    const t=(o.life-o.delay)/o.maxLife;
+    o.alpha=t<0.15?t/0.15:t>0.75?(1-t)/0.25:1;
+    if(o.life-o.delay<o.maxLife)drawOrchid(octx,o);
+  });
+  doves.forEach(d=>{
+    if(d.life<d.delay){d.life++;return;}
+    d.x+=d.vx;d.y+=d.vy;
+    d.wingAngle+=0.15*d.wingDir;
+    if(Math.abs(d.wingAngle)>1)d.wingDir*=-1;
+    d.life++;
+    const t=(d.life-d.delay)/d.maxLife;
+    d.alpha=t<0.12?t/0.12:t>0.8?(1-t)/0.2:1;
+    if(d.life-d.delay<d.maxLife)drawDove(dctx,d);
+  });
+  requestAnimationFrame(tick);
+}
+
+spawnFloaters();
+tick();
+</script>
+</body>
+</html>
